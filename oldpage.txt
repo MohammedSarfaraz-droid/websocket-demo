@@ -1,77 +1,77 @@
-// // code runs on browser- not on server
-// "use client";
-// // Import necessary hooks from React
-// import { useEffect, useState, useRef } from "react";
+// code runs on browser- not on server
+"use client";
+// Import necessary hooks from React
+import { useEffect, useState, useRef } from "react";
 
-// export default function Home() {
-//   // State variables for price, connection status, and color indication
-//   const [price, setPrice] = useState<string | null>(null);
-//   const [status, setStatus] = useState("Connecting...");
-//   const prevRef = useRef<number | null>(null);
-//   const [color, setColor] = useState("white");
+export default function Home() {
+  // State variables for price, connection status, and color indication
+  const [price, setPrice] = useState<string | null>(null);
+  const [status, setStatus] = useState("Connecting...");
+  const prevRef = useRef<number | null>(null);
+  const [color, setColor] = useState("white");
 
-//   // Effect hook to manage WebSocket connection
-//   useEffect(() => {
-//     //websocket connection to binance for live btc/usdt trades
-//     const socket = new WebSocket(
-//       "wss://stream.binance.com:9443/ws/btcusdt@trade"
-//     );
+  // Effect hook to manage WebSocket connection
+  useEffect(() => {
+    //websocket connection to binance for live btc/usdt trades
+    const socket = new WebSocket(
+      "wss://stream.binance.com:9443/ws/btcusdt@trade"
+    );
 
-//     // WebSocket event handlers
-//     socket.onopen = () => {
-//       setStatus("Hello brother 🟢 Connected");
-//       console.log("Connected to Binance WebSocket");
-//     };
-//     // Listen for messages
-//     socket.onmessage = (event) => {
-//       // Parse the incoming message from the WebSocket
-//       const message = JSON.parse(event.data);
-//       // Get the price from the message
-//       const currentPrice = parseFloat(message.p);
-//       // Get the previous price
-//       const previousPrice = prevRef.current;
-//       // Set color based on price movement
-//       if (previousPrice !== null) {
-//         if (currentPrice > previousPrice) {
-//           setColor("lime"); // Price went up
-//         } else {
-//           setColor("red"); // Price went down or stayed the same
-//         }
-//       }
-//       // Update previous price
-//       prevRef.current = currentPrice;
-//       // Update displayed price
-//       setPrice(currentPrice.toFixed(4));
-//     };
+    // WebSocket event handlers
+    socket.onopen = () => {
+      setStatus("Hello brother 🟢 Connected");
+      console.log("Connected to Binance WebSocket");
+    };
+    // Listen for messages
+    socket.onmessage = (event) => {
+      // Parse the incoming message from the WebSocket
+      const message = JSON.parse(event.data);
+      // Get the price from the message
+      const currentPrice = parseFloat(message.p);
+      // Get the previous price
+      const previousPrice = prevRef.current;
+      // Set color based on price movement
+      if (previousPrice !== null) {
+        if (currentPrice > previousPrice) {
+          setColor("lime"); // Price went up
+        } else {
+          setColor("red"); // Price went down or stayed the same
+        }
+      }
+      // Update previous price
+      prevRef.current = currentPrice;
+      // Update displayed price
+      setPrice(currentPrice.toFixed(4));
+    };
 
-//     // Handle connection close and errors
-//     socket.onclose = () => {
-//       setStatus("🔴 Disconnected");
-//       console.log("Disconnected from Binance WebSocket");
-//     };
-//     socket.onerror = () => {
-//       setStatus("⚠️ Error");
-//       console.error("WebSocket error");
-//     };
+    // Handle connection close and errors
+    socket.onclose = () => {
+      setStatus("🔴 Disconnected");
+      console.log("Disconnected from Binance WebSocket");
+    };
+    socket.onerror = () => {
+      setStatus("⚠️ Error");
+      console.error("WebSocket error");
+    };
 
-//     //  Cleanup on unmount
-//     return () => socket.close();
-//   }, []);
+    //  Cleanup on unmount
+    return () => socket.close();
+  }, []);
 
-//   // Render the component/UI
-//   return (
-//     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-950 text-white">
-//       <h1 className="text-3xl font-bold mb-4">💹 Live BTC/USDT Price</h1>
-//       {/* Display connection status and price */}
-//       <p className="text-lg mb-2">{status}</p>
-//       <h2 className="text-5xl font-bold" style={{ color }}>{`$${price}`}</h2>
-//       {/* Button to reload the page and reconnect */}
-//       <button
-//         onClick={() => window.location.reload()}
-//         className="mt-4 bg-blue-600 px-4 py-2 rounded"
-//       >
-//         Reconnect
-//       </button>
-//     </div>
-//   );
-// }
+  // Render the component/UI
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-950 text-white">
+      <h1 className="text-3xl font-bold mb-4">💹 Live BTC/USDT Price</h1>
+      {/* Display connection status and price */}
+      <p className="text-lg mb-2">{status}</p>
+      <h2 className="text-5xl font-bold" style={{ color }}>{`$${price}`}</h2>
+      {/* Button to reload the page and reconnect */}
+      <button
+        onClick={() => window.location.reload()}
+        className="mt-4 bg-blue-600 px-4 py-2 rounded"
+      >
+        Reconnect
+      </button>
+    </div>
+  );
+}

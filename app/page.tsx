@@ -24,7 +24,7 @@ export default function Page() {
   // Connection status message
   const [status, setStatus] = useState("Connecting...");
 
-
+ 
   
   useEffect(() => {
     const sockets = {};
