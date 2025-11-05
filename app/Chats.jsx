@@ -96,7 +96,7 @@ export default function WebSocketPlayground() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white p-6">
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white p-4 sm:p-6">
       {/* Back Arrow Button */}
       <div className="w-full flex items-center px-2 pt-2">
         <Link href="/" legacyBehavior>
@@ -105,21 +105,21 @@ export default function WebSocketPlayground() {
           </a>
         </Link>
       </div>
-      <div className="max-w-3xl mx-auto">
+      <div className="w-full max-w-3xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl font-bold mb-2 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
             💬 WebSocket Playground
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-400 text-xs sm:text-sm">
             Send messages in real-time using WebSockets
           </p>
         </div>
 
         {/* Connection Status Badge */}
         <div className="flex justify-center mb-6">
-          <div className={`px-6 py-2 rounded-full text-sm font-medium ${
+          <div className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium ${
             isConnected 
               ? "bg-green-500/20 text-green-400 border border-green-500/50" 
               : "bg-red-500/20 text-red-400 border border-red-500/50"
@@ -129,7 +129,7 @@ export default function WebSocketPlayground() {
         </div>
 
         {/* Messages Box */}
-        <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-6 h-96 overflow-y-auto mb-6 backdrop-blur-sm">
+  <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-3 sm:p-6 h-80 sm:h-96 overflow-y-auto mb-6 backdrop-blur-sm">
           {messages.length === 0 ? (
             <p className="text-gray-500 text-center mt-20">
               No messages yet. Type something below to start!
@@ -153,32 +153,32 @@ export default function WebSocketPlayground() {
         </div>
 
         {/* Input Area */}
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Type your message here..."
-            className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-green-400 transition-colors"
+            className="flex-1 px-3 py-2 sm:px-4 sm:py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-green-400 transition-colors text-sm sm:text-base"
           />
           <button
             onClick={sendMessage}
             disabled={!isConnected}
-            className="bg-gradient-to-r from-green-500 to-blue-500 text-black font-semibold px-6 py-3 rounded-lg hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="bg-gradient-to-r from-green-500 to-blue-500 text-black font-semibold px-4 py-2 sm:px-6 sm:py-3 rounded-lg hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm sm:text-base"
           >
             Send
           </button>
           <button
             onClick={reconnect}
-            className="bg-gray-700 text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors"
+            className="bg-gray-700 text-white font-semibold px-4 py-2 sm:px-6 sm:py-3 rounded-lg hover:bg-gray-600 transition-colors text-sm sm:text-base"
           >
             🔄
           </button>
         </div>
 
         {/* Info Box */}
-        <div className="mt-8 bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
+  <div className="mt-8 bg-blue-500/10 border border-blue-500/30 rounded-lg p-3 sm:p-4">
           <p className="text-sm text-blue-300">
             <strong>💡 How it works:</strong> This uses an echo server that sends back 
             whatever you send to it. Try typing a message and hitting Send!
@@ -186,7 +186,7 @@ export default function WebSocketPlayground() {
         </div>
 
         {/* How WebSockets Work Section */}
-        <div className="mt-8 bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+  <div className="mt-8 bg-gray-900/50 border border-gray-800 rounded-xl p-3 sm:p-6">
           <h2 className="text-xl font-semibold mb-4 text-green-400">
             📚 Understanding WebSockets
           </h2>
